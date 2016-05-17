@@ -1,4 +1,3 @@
-
 ### Purpose
 
 The purpose of this project was to create a 3D game portraying aspects of WWI trench warfare.  Although I have met a lot of my objectives, I feel like I could have accomplished a much better looking and more interactive game had I spent my time more wisely.
@@ -74,8 +73,9 @@ currentZ =  xDistance/zDistance * currentX
 **Figure 2**
 
 To find the current y position, we construct a parabola that starts at (dx,dy) = (0,0), goes up and ends at (xDistance,0).  So given a gravitational constant g>0, we start with the parabola,
-	
-	y = -g*x^2
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<img src="https://latex.codecogs.com/png.latex?y%20%3D%20-g%5Ccdot%20x%5E%7B2%7D">
 
 [[https://github.com/aamunye/Storm-of-Steel/blob/master/img/f3.png]]
 
@@ -84,7 +84,8 @@ To find the current y position, we construct a parabola that starts at (dx,dy) =
 
 We then move the curve to the right by xDistance/2 to get,
 
-	y = -g*(x-xDistance/2)^2
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<img src="http://latex.codecogs.com/png.latex?y%20%3D%20-g%5Ccdot%20%28x-%5Cfrac%7BxDistance%7D%7B2%7D%29%5E%7B2%7D" />
 
 [[https://github.com/aamunye/Storm-of-Steel/blob/master/img/f4.png]]
 
@@ -92,7 +93,8 @@ We then move the curve to the right by xDistance/2 to get,
 
 Next, we shift up by the the y at x=0 to get,
 
-	y = -g*(x-xDistance/2)^2 + g*(xDistance/2)^2
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<img src="http://latex.codecogs.com/png.latex?y%20%3D%20-g%5Ccdot%20%28x-%5Cfrac%7BxDistance%7D%7B2%7D%29%5E%7B2%7D%20+%20g%5Ccdot%28%5Cfrac%7BxDistance%7D%7B2%7D%29%5E2">
 
 
 [[https://github.com/aamunye/Storm-of-Steel/blob/master/img/f5.png]]
@@ -102,8 +104,10 @@ Next, we shift up by the the y at x=0 to get,
 
 Lastly, we determine the angle by which to rotate the rocket.  The rocket start horizontally, with the head pointed to the left end of the field.  The rotation occurs in the x direction of the rocket’s torso.  We can take the first derivative of the above formula to obtain the slopes at each x, and then we can use that to figure out how much to rotate the rocket’s torso.
 
-y’ = -2 g (x-xDistance/2)^2
-Θ = arctan(y’)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<img src="http://latex.codecogs.com/png.latex?%7By%7D%27%20%3D%20-2%20g%5Ccdot%28x-%5Cfrac%7BxDistance%7D%7B2%7D%29%5E2">   
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<img src="http://latex.codecogs.com/png.latex?%5Ctheta%20%3D%20%5Carctan%20%28%7By%7D%27%29">   
 
 where y’ is the slope(y/x) at any given x and Θ is the angle by which to rotate the rocket’s torso.
 
