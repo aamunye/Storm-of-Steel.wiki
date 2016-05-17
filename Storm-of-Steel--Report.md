@@ -43,15 +43,16 @@ A5.{cpp, hpp} - Contains the bulk of the logic to create the game.
 To create an outline of the field, I imagined the field to be a series of 2D points on a caresian plane.  The x coordinates and z coordinates were spaced equally based constants that determined the length and width of the field and how many segments would be in the x and z direction respectively.  The y was perturbed to be able to create hills and trenches on the field(Figure 1).  The 2D array of vec3’s called fieldArray holds the points to map the field.  The array fieldTriangesArray holds the points generated from fieldArray to create the triangles to make the field.
 
 The program also has the following constants that could be changed to create the field:
-* FIELD_LENGTH_X - Length of field in the x direction   
-* FIELD_LENGTH_Z - Length of field in the z direction   
-* FIELD_SEGMENTS_X - Number of segments in the x direction   
-* FIELD_SEGMENTS_Z - Number of segments in the z direction   
+* _FIELD_LENGTH_X - Length of field in the x direction_   
+* _FIELD_LENGTH_Z - Length of field in the z direction_   
+* _FIELD_SEGMENTS_X - Number of segments in the x direction_   
+* _FIELD_SEGMENTS_Z - Number of segments in the z direction_   
 
 Note: you can find these fields in A5.hpp
 
+[[https://github.com/aamunye/Storm-of-Steel/blob/master/img/f1.png]]
 
-Figure 1
+**Figure 1**
 
 ### Keyframe based animation - using a Linear system
 
@@ -68,26 +69,35 @@ When you click on a point on the field, the rocket appears and will target a poi
 Most of the code for positioning the shell is in A5::shellMat() in A5.cpp.  The trajectory of the rocket follows the shape of a parabola.  Using the current shellTimeInterval value and a speed constant that can be changed, we calculate the rocket’s movement in the x direction.  We then use this x-offset to calculate the y-position and z-positions.  To calculate the z position, we find the x-offset with respect to the ratio between the xDistance and zDistance.  So,
 currentZ =  xDistance/zDistance * currentX
 
-Figure 2
+[[https://github.com/aamunye/Storm-of-Steel/blob/master/img/f2.png]]
+
+**Figure 2**
 
 To find the current y position, we construct a parabola that starts at (dx,dy) = (0,0), goes up and ends at (xDistance,0).  So given a gravitational constant g>0, we start with the parabola,
 	
 	y = -g*x^2
 
-Figure 3
+[[https://github.com/aamunye/Storm-of-Steel/blob/master/img/f3.png]]
+
+**Figure 3**
 
 
 We then move the curve to the right by xDistance/2 to get,
 
 	y = -g*(x-xDistance/2)^2
 
-Figure 4
+[[https://github.com/aamunye/Storm-of-Steel/blob/master/img/f4.png]]
+
+**Figure 4**
+
 Next, we shift up by the the y at x=0 to get,
 
 	y = -g*(x-xDistance/2)^2 + g*(xDistance/2)^2
 
 
-Figure 5
+[[https://github.com/aamunye/Storm-of-Steel/blob/master/img/f5.png]]
+
+**Figure 5**
 
 
 Lastly, we determine the angle by which to rotate the rocket.  The rocket start horizontally, with the head pointed to the left end of the field.  The rotation occurs in the x direction of the rocket’s torso.  We can take the first derivative of the above formula to obtain the slopes at each x, and then we can use that to figure out how much to rotate the rocket’s torso.
