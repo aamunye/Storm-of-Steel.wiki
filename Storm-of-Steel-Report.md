@@ -65,8 +65,10 @@ When the spacebar is pressed, the puppet appears on the left side of the plane w
 
 When you click on a point on the field, the rocket appears and will target a point close to the position on the field that was clicked, but with randomly generated offsets in the x and z directions between in the range [-FIELD_LENGTH_X/7,FIELD_LENGTH_X/7] and [-FIELD_LENGTH_Z/7,FIELD_LENGTH_Z/7] respectively.  A number of components went into animating the rocket movement.  As well as following a trajectory, the rocket spins on its own z direction and tips up and down based on its current position on the trajectory.  The shellTimeInterval variable is used to calculate the current position of the rocket.  It starts at 0 when a position on the field is clicked, and it stops and disappears the rocket, when the rocket collides with either the field or the puppet.
 
-Most of the code for positioning the shell is in A5::shellMat() in A5.cpp.  The trajectory of the rocket follows the shape of a parabola.  Using the current shellTimeInterval value and a speed constant that can be changed, we calculate the rocket’s movement in the x direction.  We then use this x-offset to calculate the y-position and z-positions.  To calculate the z position, we find the x-offset with respect to the ratio between the xDistance and zDistance.  So,
-currentZ =  xDistance/zDistance * currentX
+Most of the code for positioning the shell is in A5::shellMat() in A5.cpp.  The trajectory of the rocket follows the shape of a parabola.  Using the current shellTimeInterval value and a speed constant that can be changed, we calculate the rocket’s movement in the x direction.  We then use this x-offset to calculate the y-position and z-positions.  To calculate the z position, we find the x-offset with respect to the ratio between the xDistance and zDistance.  So,   
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<img src="http://latex.codecogs.com/png.latex?currentZ%20%3D%20%5Cfrac%7BxDistance%7D%7BzDistance%7D%20%5Ccdot%20currentX">
 
 [[https://github.com/aamunye/Storm-of-Steel/blob/master/img/f2.png]]
 
@@ -121,10 +123,10 @@ After finding the bounding boxes, we need to determine if the two boxes intersec
 
 To determine if the x’s intersect given 2 boxes A and B, we check if any of the following conditions are true:
 
-* A.lowerX <= B.lowerX <= A.higherX   
-* A.lowerX <= B.higherX <= A.higherX   
-* B.lowerX <= A.lowerX <= B.higherX   
-* B.lowerX <= A.higherX <= B.higherX   
+* <img src="http://latex.codecogs.com/png.latex?A.lowerX%20%5Cleq%20B.lowerX%20%5Cleq%20A.higherX">
+* <img src="http://latex.codecogs.com/png.latex?A.lowerX%20%5Cleq%20B.higher%20%5Cleq%20A.higherX">
+* <img src="http://latex.codecogs.com/png.latex?B.lowerX%20%5Cleq%20A.lowerX%20%5Cleq%20B.higherX">
+* <img src="http://latex.codecogs.com/png.latex?B.lowerX%20%5Cleq%20A.higher%20%5Cleq%20B.higherX">  
 
 If any of these 4 conditions are true, then A and B’s x collide.  If A and B’s x, y, and z’s collide, then A and B collide.
 
