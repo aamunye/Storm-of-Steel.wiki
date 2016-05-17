@@ -117,10 +117,10 @@ After finding the bounding boxes, we need to determine if the two boxes intersec
 
 To determine if the x’s intersect given 2 boxes A and B, we check if any of the following conditions are true:
 
-A.lowerX <= B.lowerX <= A.higherX
-A.lowerX <= B.higherX <= A.higherX
-B.lowerX <= A.lowerX <= B.higherX
-B.lowerX <= A.higherX <= B.higherX
+A.lowerX <= B.lowerX <= A.higherX   
+A.lowerX <= B.higherX <= A.higherX   
+B.lowerX <= A.lowerX <= B.higherX   
+B.lowerX <= A.higherX <= B.higherX   
 
 If any of these 4 conditions are true, then A and B’s x collide.  If A and B’s x, y, and z’s collide, then A and B collide.
 
