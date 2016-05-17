@@ -1,3 +1,4 @@
+
 ### Purpose
 
 The purpose of this project was to create a 3D game portraying aspects of WWI trench warfare.  Although I have met a lot of my objectives, I feel like I could have accomplished a much better looking and more interactive game had I spent my time more wisely.
@@ -42,10 +43,10 @@ A5.{cpp, hpp} - Contains the bulk of the logic to create the game.
 To create an outline of the field, I imagined the field to be a series of 2D points on a caresian plane.  The x coordinates and z coordinates were spaced equally based constants that determined the length and width of the field and how many segments would be in the x and z direction respectively.  The y was perturbed to be able to create hills and trenches on the field(Figure 1).  The 2D array of vec3’s called fieldArray holds the points to map the field.  The array fieldTriangesArray holds the points generated from fieldArray to create the triangles to make the field.
 
 The program also has the following constants that could be changed to create the field:
-FIELD_LENGTH_X - Length of field in the x direction
-FIELD_LENGTH_Z - Length of field in the z direction
-FIELD_SEGMENTS_X - Number of segments in the x direction
-FIELD_SEGMENTS_Z - Number of segments in the z direction
+* FIELD_LENGTH_X - Length of field in the x direction   
+* FIELD_LENGTH_Z - Length of field in the z direction   
+* FIELD_SEGMENTS_X - Number of segments in the x direction   
+* FIELD_SEGMENTS_Z - Number of segments in the z direction   
 
 Note: you can find these fields in A5.hpp
 
